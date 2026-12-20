@@ -679,16 +679,25 @@ header p{margin:0;color:var(--mut);font-size:13px}
 .btn,a.btn{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-size:13px;color:var(--txt);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .btn:hover{border-color:var(--acc);color:var(--acc)}
 .btn.on{background:var(--acc);color:#0d130b;border-color:var(--acc);font-weight:600}
-.tabs{display:flex;gap:6px;padding:8px 20px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs{display:flex;gap:6px;padding:8px 20px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center}
+.panel-toggle{margin-left:auto;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 11px;cursor:pointer;font-size:13px;flex:0 0 auto}
+.panel-toggle:hover{border-color:var(--acc);color:var(--acc)}
+.splitter{background:var(--line);cursor:col-resize;transition:background .15s}
+.splitter:hover{background:var(--acc)}
+.daybar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.daybar select{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px 10px;font:600 13.5px/1.3 -apple-system,Segoe UI,Roboto,sans-serif;flex:1 1 320px;min-width:0;max-width:100%}
+.daybar select:focus{outline:none;border-color:var(--acc)}
+.day.galways .sgal{display:flex}
+header{padding:12px 20px 10px}
 .tab{padding:7px 14px;white-space:nowrap;flex:0 0 auto;border-radius:10px 10px 0 0;border:1px solid transparent;border-bottom:0;color:var(--mut);cursor:pointer;font-size:13.5px}
 .tab.on{background:var(--panel);border-color:var(--line);color:var(--txt);font-weight:600}
-.chips{display:flex;gap:6px;flex-wrap:wrap;padding:9px 20px;border-bottom:1px solid var(--line)}
+.chips{display:none;gap:6px;flex-wrap:wrap;padding:9px 20px;border-bottom:1px solid var(--line)}
 .chip{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:12.5px;white-space:nowrap;color:var(--mut);cursor:pointer}
 .chip b{color:var(--txt);margin-right:4px}
 .chip:hover{border-color:var(--acc);color:var(--acc)}
 .chip.on{background:var(--acc);color:#0d130b;border-color:var(--acc)}
 .chip.on b{color:#0d130b}
-.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.1fr);height:calc(100vh - 148px)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) 6px minmax(0,1.1fr);height:calc(100vh - 118px)}
 #panel{padding:12px 16px 40px;overflow:auto}
 #map{height:100%}
 .pane{display:none}
@@ -804,22 +813,12 @@ header p{margin:0;color:var(--mut);font-size:13px}
 @keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 .anim{stroke-dasharray:9 7;animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-16}}
-@media (max-width:760px){.wrap{grid-template-columns:1fr;height:auto}#map{height:52vh;order:-1}#panel{max-height:none}.tabs{padding:8px 12px 0}.tabs::-webkit-scrollbar{display:none}.tab{padding:6px 11px;font-size:13px}.hbtns{margin-left:0}header{padding:12px 14px 8px}.chips{padding:8px 12px}.legend{padding:0 2px 8px}}
+@media (max-width:760px){.wrap{grid-template-columns:1fr!important;height:auto}#map{height:52vh;order:-1}#panel{max-height:none}.splitter{display:none}.tabs{padding:8px 12px 0}.tabs::-webkit-scrollbar{display:none}.tab{padding:6px 11px;font-size:13px}.hbtns{margin-left:0}header{padding:12px 14px 8px}.chips{padding:8px 12px}.legend{padding:0 2px 8px}}
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>Бали: Убуд · Санур · Нуса-Пенида · Амед — 14–26 января 2027</h1>
-    <p>11 дней · 11 ночей · 3 базы: Убуд → Санур → Амед. У каждой точки — фото, Google Maps, маршрут, цена и часы. Клик по названию — показать на карте и открыть фото.</p>
-  </div>
-  <div class="hbtns">
-    <button class="btn" id="btnArr">Прилёт</button>
-    <button class="btn" id="btnKomodo">Амед</button>
-    <button class="btn" id="btnHotels">Отели</button>
-    <button class="btn" id="btnVillas">Виллы</button>
-    <button class="btn on" id="btnAll">Весь маршрут</button>
-  </div>
+  <h1>Бали. 14 янв. 2027 – 26 янв. 2027</h1>
 </header>
 <div class="tabs">
   <div class="tab on" data-tab="route">Маршрут</div>
@@ -828,11 +827,15 @@ header p{margin:0;color:var(--mut);font-size:13px}
   <div class="tab" data-tab="budget">Бюджет</div>
   <div class="tab" data-tab="fx">Курс и калькулятор</div>
   <div class="tab" data-tab="notes">Памятка</div>
+  <button id="btnToggle" class="panel-toggle" title="Скрыть меню">◀</button>
 </div>
 <div class="chips" id="chips"></div>
 <div class="wrap">
   <div id="panel">
     <div class="pane on" id="pane-route">
+      <div class="daybar">
+        <select id="daySelect" aria-label="Выбор дня"></select>
+      </div>
       <div class="legend">
         <span><i style="border-color:#7fd36b"></i>машина</span>
         <span><i style="border-color:#5bc8f5;border-top-style:dashed"></i>катер</span>
@@ -860,6 +863,7 @@ header p{margin:0;color:var(--mut);font-size:13px}
       <div id="tickets"></div>
     </div>
   </div>
+  <div id="splitter" class="splitter" title="Потяни, чтобы изменить ширину меню"></div>
   <div id="map"></div>
 </div>
 <script>/* @preserve
@@ -1045,7 +1049,7 @@ function selectStop(di,si,fly=true){
   if(fly) map.setView([s.lat,s.lon], 13.2, {animate:false});
   m.openPopup();
   highlightStopDom(di,si);
-  document.getElementById('btnAll').classList.remove('on');
+  var _b=document.getElementById('btnAll'); if(_b) _b.classList.remove('on');
 }
 function selectDay(di,fly=true){
   showTab('route');
@@ -1059,21 +1063,21 @@ function selectDay(di,fly=true){
   document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));
   const card=document.getElementById('day-'+d.id); if(card){ card.classList.add('sel'); card.scrollIntoView({block:'nearest',behavior:'smooth'}); }
   document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x.dataset.id===d.id));
-  document.getElementById('btnAll').classList.remove('on');
+  var _b=document.getElementById('btnAll'); if(_b) _b.classList.remove('on');
 }
 function resetAll(){
   selDay=null; selStop=null; clearActive(); map.closePopup(); showTab('route'); drawAllFaint();
   markers.flat().forEach(m=>{ const el=m.getElement(); if(el) el.querySelector('.pin').classList.remove('dim'); });
   document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));
   document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
-  document.getElementById('btnAll').classList.add('on');
+  var _b=document.getElementById('btnAll'); if(_b) _b.classList.add('on');
   map.fitBounds(L.latLngBounds(markers.flat().map(m=>m.getLatLng())),{padding:[15,15], animate:false});
 }
 
 function showTab(name){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.tab===name));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+name));
-  document.getElementById('chips').style.display = (name==='route') ? 'flex' : 'none';
+  document.getElementById('chips').style.display = 'none';
   if(name==='hotels'){ showHotelsOnMap(); } else if(name==='villas'){ showVillasOnMap(); } else { showStopsOnMap(); }
 }
 
@@ -1123,7 +1127,7 @@ DAYS.forEach((d,di)=>{
   });
   html+='</div>';
   card.innerHTML=html;
-  card.querySelector('.day-h').onclick=(ev)=>{ if(ev.target.dataset && ev.target.dataset.hotel){ openHotel(ev.target.dataset.hotel); return; } selectDay(di); };
+  card.querySelector('.day-h').onclick=(ev)=>{ if(ev.target.dataset && ev.target.dataset.hotel){ openHotel(ev.target.dataset.hotel); return; } pickDay(di); };
   card.querySelectorAll('.sname').forEach(el=>{ el.onclick=(ev)=>{ ev.stopPropagation(); const b=el.closest('.stop'); selectStop(+b.dataset.d, +b.dataset.s); }; });
   daysEl.appendChild(card);
 });
@@ -1264,13 +1268,84 @@ tk.innerHTML=th;
 })();
 
 document.querySelectorAll('.tab').forEach(t=>{ t.onclick=()=>showTab(t.dataset.tab); });
-document.getElementById('btnAll').onclick=resetAll;
-document.getElementById('btnArr').onclick=()=>{ showTab('route'); selectDay(0); };
-document.getElementById('btnKomodo').onclick=()=>{ showTab('route'); selectDay(DAYS.findIndex(d=>d.id==='d9')); };
-document.getElementById('btnHotels').onclick=()=>showTab('hotels');
-document.getElementById('btnVillas').onclick=()=>showTab('villas');
+
+/* ---------- выпадающий список дней, режим «один день / все дни» ---------- */
+var dayMode='all';
+var daySelect=document.getElementById('daySelect');
+(function(){
+  var o=document.createElement('option'); o.value='all'; o.textContent='Все дни'; daySelect.appendChild(o);
+  DAYS.forEach(function(d,di){
+    var x=document.createElement('option'); x.value=String(di);
+    x.textContent=(d.num? 'День '+d.num+' · ' : 'Прилёт · ')+d.date.split(',')[0]+' — '+d.title;
+    daySelect.appendChild(x);
+  });
+  daySelect.value='all';
+  daySelect.onchange=function(){
+    if(daySelect.value==='all') applyAllDays(); else applyOneDay(+daySelect.value);
+  };
+})();
+function applyOneDay(di){
+  dayMode='one';
+  document.querySelectorAll('#days .day').forEach(function(c,i){
+    c.style.display=(i===di)?'':'none';
+    c.classList.toggle('galways', i===di);
+  });
+  if(daySelect) daySelect.value=String(di);
+  selectDay(di);
+  var card=document.getElementById('day-'+DAYS[di].id);
+  if(card) card.classList.add('sel');
+  var pn=document.getElementById('panel'); if(pn) pn.scrollTop=0;
+  if(map) setTimeout(function(){ map.invalidateSize(); },60);
+}
+function applyAllDays(){
+  dayMode='all';
+  document.querySelectorAll('#days .day').forEach(function(c){ c.style.display=''; c.classList.remove('galways'); });
+  if(daySelect) daySelect.value='all';
+  resetAll();
+}
+function pickDay(di){ applyOneDay(di); }
+
+/* ---------- ресайз левого меню и его скрытие ---------- */
+(function(){
+  var wrap=document.querySelector('.wrap'), sp=document.getElementById('splitter'), panel=document.getElementById('panel');
+  var btn=document.getElementById('btnToggle');
+  if(!wrap||!sp||!panel||!btn) return;
+  var dragging=false, hidden=false, savedCols='';
+  function setCols(px){
+    wrap.style.gridTemplateColumns = px+'px 6px minmax(0,1fr)';
+    setTimeout(function(){ if(map) map.invalidateSize(); },40);
+  }
+  sp.addEventListener('pointerdown', function(e){
+    dragging=true; try{ sp.setPointerCapture(e.pointerId); }catch(_e){}
+    document.body.style.cursor='col-resize'; e.preventDefault();
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var r=wrap.getBoundingClientRect();
+    var w=Math.max(300, Math.min(r.width-340, e.clientX-r.left));
+    setCols(w);
+  });
+  window.addEventListener('pointerup', function(){ if(dragging){ dragging=false; document.body.style.cursor=''; } });
+  sp.addEventListener('dblclick', function(){ wrap.style.gridTemplateColumns=''; setTimeout(function(){ if(map) map.invalidateSize(); },40); });
+  btn.onclick=function(){
+    hidden=!hidden;
+    if(hidden){
+      savedCols=wrap.style.gridTemplateColumns;
+      panel.style.display='none'; sp.style.display='none';
+      wrap.style.gridTemplateColumns='minmax(0,1fr)';
+      btn.textContent='▶'; btn.title='Показать меню';
+    } else {
+      panel.style.display=''; sp.style.display='';
+      wrap.style.gridTemplateColumns=savedCols||'';
+      btn.textContent='◀'; btn.title='Скрыть меню';
+    }
+    setTimeout(function(){ if(map) map.invalidateSize(); },60);
+  };
+})();
+
 resetAll();
 showTab('route');
+applyAllDays();
 </script>
 </body>
 </html>
