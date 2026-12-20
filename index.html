@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Бали · Нуса-Пенида · Комодо — карта-помощник 14–26.01.2027</title>
+<title>Бали: Убуд · Санур · Нуса-Пенида · Амед — карта-помощник 14–26.01.2027</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -810,12 +810,12 @@ header p{margin:0;color:var(--mut);font-size:13px}
 <body>
 <header>
   <div>
-    <h1>Бали · Нуса-Пенида · Комодо — карта-помощник, 14–26 января 2027</h1>
+    <h1>Бали: Убуд · Санур · Нуса-Пенида · Амед — 14–26 января 2027</h1>
     <p>11 дней · 11 ночей · 3 базы: Убуд → Санур → Амед. У каждой точки — фото, Google Maps, маршрут, цена и часы. Клик по названию — показать на карте и открыть фото.</p>
   </div>
   <div class="hbtns">
     <button class="btn" id="btnArr">Прилёт</button>
-    <button class="btn" id="btnKomodo">Комодо</button>
+    <button class="btn" id="btnKomodo">Амед</button>
     <button class="btn" id="btnHotels">Отели</button>
     <button class="btn" id="btnVillas">Виллы</button>
     <button class="btn on" id="btnAll">Весь маршрут</button>
@@ -1266,7 +1266,7 @@ tk.innerHTML=th;
 document.querySelectorAll('.tab').forEach(t=>{ t.onclick=()=>showTab(t.dataset.tab); });
 document.getElementById('btnAll').onclick=resetAll;
 document.getElementById('btnArr').onclick=()=>{ showTab('route'); selectDay(0); };
-document.getElementById('btnKomodo').onclick=()=>{ showTab('route'); selectDay(DAYS.findIndex(d=>d.id==='d8')); };
+document.getElementById('btnKomodo').onclick=()=>{ showTab('route'); selectDay(DAYS.findIndex(d=>d.id==='d9')); };
 document.getElementById('btnHotels').onclick=()=>showTab('hotels');
 document.getElementById('btnVillas').onclick=()=>showTab('villas');
 resetAll();
